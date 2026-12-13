@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدواتي</title>
+<meta name="claude:search" content="A personal Arabic right-to-left tools hub page that holds a grid of personal tools, opened from any device. Each tool opens in its own view from the grid, with a search box to find tools. Steel grey and black panels with a red accent, like a control room dashboard or a personal launcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272b);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c1c8,#353c42);--red:#e8251a;--dark:light-dark(#0d0f11,#0a0c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#eef1f3}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none;color:inherit}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red)}
+#clock{font-variant-numeric:tabular-nums;color:#a3adb5;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:28px 36px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px}
+.hero p{margin:0;color:#c3cbd2;max-width:56ch}
+.stat{border-inline-start:4px solid var(--red);padding-inline-start:16px}
+.stat b{display:block;font-size:56px;line-height:1}
+.stat span{color:#a3adb5;font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#"><span class="dot"></span>أدواتي</a>
+    <span id="clock"></span>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>كل أدواتك في مكان واحد</h1>
+      <p>صفحتك الخاصة، تفتحها من أي جهاز وأي مكان. تُضاف الأدوات هنا واحدة تلو الأخرى حسب حاجتك.</p>
+    </div>
+    <div class="stat"><b id="count">0</b><span>أدوات جاهزة حاليًا</span></div>
+  </div>
+</header>
+
+<style>
+main{padding-block:28px 48px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+#q{flex:1 1 260px;min-height:48px;font-size:16px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;min-height:160px;padding:20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:start;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--red)}
+.card h3{margin:0;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.ico{width:42px;height:42px;border-radius:10px;background:var(--dark);display:grid;place-items:center}
+.empty{border-style:dashed;cursor:default;background:transparent}
+.empty:hover{transform:none;border-color:var(--line)}
+.empty .ico{background:transparent;border:2px dashed var(--line)}
+.note{margin-top:28px;padding:18px 20px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute);font-size:15px}
+.note b{color:var(--ink)}
+</style>
+<main class="wrap" id="home">
+  <div class="bar">
+    <input id="q" type="search" placeholder="ابحث عن أداة…" aria-label="بحث">
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>كيف تُضاف أداة جديدة؟</b> أرسل وصف الأداة في المحادثة مع Claude، وستظهر هنا بطاقة جديدة تفتحها بضغطة. الرابط نفسه يعمل على الجوال والحاسوب والجهاز اللوحي.</div>
+</main>
+
+<style>
+#view{display:none;padding-block:24px 48px}
+.back{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;margin-bottom:20px}
+#tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+</style>
+<section class="wrap" id="view">
+  <button class="back" id="back">→ رجوع إلى الأدوات</button>
+  <div id="tool"></div>
+</section>
+
+<script>
+{
+// سجلّ الأدوات: كل أداة تُضاف هنا بمعرّف واسم ووصف ودالة عرض
+const tools=[
+  // مثال: {id:'calc',name:'آلة حاسبة',desc:'…',render:el=>{…}}
+];
+const slots=3;
+const ico='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8251a" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>';
+const plus='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),q=document.getElementById('q');
+document.getElementById('count').textContent=tools.length;
+
+function draw(){
+  const t=q.value.trim();
+  const list=tools.filter(x=>!t||x.name.includes(t)||x.desc.includes(t));
+  const cards=list.map(x=>`<button class="card" data-id="${esc(x.id)}"><span class="ico">${ico}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></button>`);
+  if(!t)for(let i=tools.length;i<Math.max(slots,tools.length+1);i++)cards.push(`<div class="card empty"><span class="ico">${plus}</span><h3>أداة ${i+1}</h3><p>مكان محجوز لأداة ستحددها لاحقًا.</p></div>`);
+  grid.innerHTML=cards.join('')||'<p>لا توجد أداة بهذا الاسم.</p>';
+}
+function route(){
+  const id=location.hash.slice(1),x=tools.find(t=>t.id===id);
+  document.getElementById('home').style.display=x?'none':'';
+  document.getElementById('view').style.display=x?'block':'none';
+  if(x){const el=document.getElementById('tool');el.innerHTML=`<h2 style="margin-top:0">${esc(x.name)}</h2><div></div>`;x.render(el.lastChild);scrollTo(0,0)}
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)location.hash=c.dataset.id});
+document.getElementById('back').addEventListener('click',()=>{location.hash=''});
+q.addEventListener('input',draw);
+addEventListener('hashchange',route);
+const ck=document.getElementById('clock');
+const tick=()=>{ck.textContent=new Date().toLocaleString('ar',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+tick();setInterval(tick,30000);
+draw();route();
+}
+</script>
+</body>
+</html>
