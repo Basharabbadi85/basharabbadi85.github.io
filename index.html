@@ -56,6 +56,7 @@ main{padding-block:28px 48px}
 .card{display:flex;flex-direction:column;gap:8px;min-height:160px;padding:20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:start;cursor:pointer;transition:transform .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--red)}
 .card h3{margin:0;font-size:19px}
+a.card{text-decoration:none;color:inherit}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .ico{width:42px;height:42px;border-radius:10px;background:var(--dark);display:grid;place-items:center}
 .empty{border-style:dashed;cursor:default;background:transparent}
@@ -86,7 +87,7 @@ main{padding-block:28px 48px}
 {
 // سجلّ الأدوات: كل أداة تُضاف هنا بمعرّف واسم ووصف ودالة عرض
 const tools=[
-  // مثال: {id:'calc',name:'آلة حاسبة',desc:'…',render:el=>{…}}
+  {id:'pdf',name:'محرر PDF',desc:'أضف نصًا وتوقيعًا وصورًا وتظليلًا، ودوّر الصفحات واحذفها ورتّبها، وادمج الملفات. مجاني ويعمل داخل متصفحك.',href:'pdf.html'},
 ];
 const slots=3;
 const ico='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8251a" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>';
@@ -98,7 +99,7 @@ document.getElementById('count').textContent=tools.length;
 function draw(){
   const t=q.value.trim();
   const list=tools.filter(x=>!t||x.name.includes(t)||x.desc.includes(t));
-  const cards=list.map(x=>`<button class="card" data-id="${esc(x.id)}"><span class="ico">${ico}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p></button>`);
+  const cards=list.map(x=>{const inner=`<span class="ico">${ico}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>`;return x.href?`<a class="card" href="${esc(x.href)}">${inner}</a>`:`<button class="card" data-id="${esc(x.id)}">${inner}</button>`});
   if(!t)for(let i=tools.length;i<Math.max(slots,tools.length+1);i++)cards.push(`<div class="card empty"><span class="ico">${plus}</span><h3>أداة ${i+1}</h3><p>مكان محجوز لأداة ستحددها لاحقًا.</p></div>`);
   grid.innerHTML=cards.join('')||'<p>لا توجد أداة بهذا الاسم.</p>';
 }
